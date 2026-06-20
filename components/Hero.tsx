@@ -74,7 +74,7 @@ export default function Hero() {
           fontWeight: 500,
           letterSpacing: '-0.01em'
         }}>
-          Incoming Software Engineer at MetLife
+          Software Engineer at MetLife Investment Management
         </p>
 
                 <p style={{
