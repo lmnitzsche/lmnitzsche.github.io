@@ -207,6 +207,71 @@ export const portfolioData = {
     },
   ],
 
+  recommendations: [
+    {
+      name: "Santhosh Aravindakshan",
+      title: "Chief Data Officer - Finance, Risk & Investments at MetLife",
+      quote:
+        "I have been impressed by Logan's ability to combine technical expertise with strategic thinking well beyond his career stage. He consistently demonstrates initiative, ownership, and a strong focus on creating long-term business value. Logan played a key role in envisioning and developing an AI-powered knowledge management solution that helps teams better capture context, accelerate decision-making, and improve organizational effectiveness. He is a highly collaborative professional with a bright future ahead.",
+      profileUrl: "https://www.linkedin.com/in/santhosh-aravindakshan-7919166?trk=public_profile-settings_recommendations",
+      imageUrl:
+        "https://media.licdn.com/dms/image/v2/D5603AQG5Re-dhB4AQA/profile-displayphoto-scale_100_100/B56aJiw8icGoAc-/0/1796953328755?e=1799884800&v=beta&t=pRXilc053WAmV6dKBogkc1ApXNvURQHE2zfzRNn15tI",
+    },
+    {
+      name: "John Matta",
+      title: "Professor at SIUE",
+      quote:
+        "As his professor and department chair, I've had the opportunity to observe Logan Nitzsche's growth through both the BS and MS Computer Science programs at SIUE, which he completed in just 3.5 years. That accomplishment reflects his focus, organization, and commitment to mastering the field. Logan consistently demonstrated strong technical skills in full-stack development, building applications with React, backend integrations, and automated deployment pipelines. He approaches projects with clarity and persistence, and his work reflects solid understanding across the entire development stack. Beyond his coursework, Logan was always willing to help with department events and outreach activities, often volunteering his time to support prospective students and showcase his projects. His combination of technical ability, reliability, and professionalism will make him an asset in any software development role.",
+      profileUrl: "https://www.linkedin.com/in/johndmatta?trk=public_profile-settings_recommendations",
+      imageUrl: "/assets/img/drmattaheadshot.jpeg",
+    },
+    {
+      name: "Aiden Nelson",
+      title: "Technical Lead at Palantir",
+      quote:
+        "Logan is an incredibly strong CS student - but more importantly a fantastic communicator and leader. During our shared time at SIUE, I saw him work on some very technical problems (spanning disciplines) and deliver clear presentations of his findings to top faculty. As such, I believe he would be a strong fit at any company, quickly contributing real value to his team or organization. He is also self-motivated, pushing himself to learn and grow all the time (as his project record shows)!",
+      profileUrl: "https://www.linkedin.com/in/aidennelson?trk=public_profile-settings_recommendations",
+      imageUrl:
+        "https://media.licdn.com/dms/image/v2/D5603AQFqveYWKn2lQw/profile-displayphoto-shrink_100_100/B56ZcEXOmvHoAU-/0/1748124887867?e=1799884800&v=beta&t=Km9mOwJn4xhEucqt3f_Fos-Qq2KPt0y3aqiyawy--K8",
+    },
+    {
+      name: "Frank Wember",
+      title: "Software Engineer at Meta",
+      quote:
+        "I worked with Logan during our time in the CS program at SIUE. This was definitely enjoyable because he is a creative mind and he ships products that solve real problems. Logan also founded the first SIUE Machine Intelligence Community, connecting SIUE students with peers at top universities like Harvard, MIT, and Brown building one of only five programs like this nationwide. He gets stuff done. In fact, he completed his Bachelor's and Master's degrees in just 3.5 years, given his ability to master complex material quickly. Beyond these accomplishments, what makes Logan truly valuable is how he works. He's reliable, communicates clearly in a team setting, and he's always looking for better ways to do things. I'm confident Logan will excel wherever he goes. Any team would be fortunate to have him.",
+      profileUrl: "https://www.linkedin.com/in/frank-wember-b11140253?trk=public_profile-settings_recommendations",
+      imageUrl:
+        "https://media.licdn.com/dms/image/v2/D4E03AQGPPMxa_Vvi6Q/profile-displayphoto-scale_100_100/B4EZmBHKN0KsAc-/0/1758807763094?e=1799884800&v=beta&t=kT_40_igaelNh6J_FlwU_ehaN0zs4hi8ws5KbE4fWD8",
+    },
+    {
+      name: "Luke Welsh",
+      title: "Site Reliability Engineer at Walmart",
+      quote:
+        "Logan is an exceptionally hardworking and talented individual. During my time at SIUE, I had the opportunity to witness firsthand his determination and drive as he completed both his undergraduate and master's degrees in an impressively short period of time. He is not only dedicated to his own success but also to the growth of those around him. Logan isn't afraid to ask thoughtful questions when needed, which speaks to his diligent attitude. Beyond that, he has played a direct role in strengthening and growing the Computer science community at SIUE. I highly recommend Logan to anyone looking for someone who brings intelligence, initiative, and a strong work ethic to everything he does.",
+      profileUrl: "https://www.linkedin.com/in/luke-welsh-737886248?trk=public_profile-settings_recommendations",
+      imageUrl:
+        "https://media.licdn.com/dms/image/v2/D5603AQHuNNSjO3wWLA/profile-displayphoto-shrink_100_100/profile-displayphoto-shrink_100_100/0/1692215765774?e=1799884800&v=beta&t=mGRcN_syC5-Nvg4-WR2JQbX9wGWUpXdZG4lrM5ynD40",
+    },
+    {
+      name: "Om P.",
+      title: "Software Engineer at American Express",
+      quote:
+        "Logan Nitzsche is a standout professional whose reputation for innovative thinking, technical excellence, and leadership precedes him. His ability to connect strategic vision with hands-on execution makes him exceptionally effective in both problem-solving and growth-oriented initiatives. Logan's communication style reflects clarity and confidence, while his commitment to continuous improvement inspires those around him. He consistently demonstrates the kind of integrity, analytical strength, and forward-thinking mindset that make him a valuable asset to any organization or project.",
+      profileUrl: "https://www.linkedin.com/in/om-patel20?trk=public_profile-settings_recommendations",
+      imageUrl:
+        "https://media.licdn.com/dms/image/v2/D5603AQGv-Z6X0iG3UA/profile-displayphoto-shrink_100_100/profile-displayphoto-shrink_100_100/0/1688599359812?e=1799884800&v=beta&t=AlfkkLwS8ZUkfqTLZk2isnoOFyOyDzFVkjuk-9kMzBw",
+    },
+    {
+      name: "David Dupuis",
+      title: "Software Engineer at Garmin",
+      quote:
+        "Logan is a very talented and hard-working individual who consistently goes above and beyond in his endeavors. He would be a valuable addition to any team, in the software world or otherwise.",
+      profileUrl: "https://www.linkedin.com/in/david-dupuis-175b18208?trk=public_profile-settings_recommendations",
+      imageUrl:
+        "https://media.licdn.com/dms/image/v2/D5603AQECwoelXwVZvA/profile-displayphoto-shrink_100_100/profile-displayphoto-shrink_100_100/0/1667067917464?e=1799884800&v=beta&t=qLKuOhEyEwmK0sfZzilgS2NXhyIVS7CUyAPuaLa2Vi8",
+    },
+  ],
+
   education: [
     {
       school: "University of Pennsylvania",
