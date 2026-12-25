@@ -115,23 +115,6 @@ export const portfolioData = {
           ],
         },
         {
-          position: "Undergraduate Research Assistant",
-          startDate: "Jul 2023",
-          endDate: "May 2024",
-          duration: "11 months",
-          tagline: "Conducted agricultural technology research under Dr. Rubi Quiñones.",
-          bullets: [
-            "Engineered a corn production simulation platform in TypeScript with GitHub Actions CI/CD, integrating 100+ Illinois county datasets, economic analysis algorithms, and GDU calculations based on University of Illinois research",
-            "Recognized by the Chancellor for outstanding contributions, selected from a pool of 90+ research assistants",
-          ],
-        },
-      ],
-    },
-    {
-      company: "NWA Pinball Club / Station Break",
-      location: "Rogers, Arkansas, United States",
-      roles: [
-        {
           position: "Technical Lead",
           startDate: "Aug 2024",
           endDate: "May 2025",
@@ -144,14 +127,8 @@ export const portfolioData = {
             "Implemented performance testing with k6 and managed the full agile development lifecycle using Jira",
           ],
         },
-      ],
-    },
-    {
-      company: "Independent",
-      location: "Edwardsville, Illinois, United States",
-      roles: [
         {
-          position: "Software Engineer",
+          position: "Independent Software Engineer",
           startDate: "Aug 2022",
           endDate: "May 2025",
           duration: "2 years 10 months",
@@ -164,6 +141,17 @@ export const portfolioData = {
             "Engineered a GPU-accelerated Connect 4 solver using CUDA and C++, implementing minimax search with alpha-beta pruning, Zobrist-hashed transposition tables, and parallel leaf-node evaluation across three GPU kernels, achieving 99% branch elimination and 350–800 ms decision latency",
             "Created a text-based, open-world RPG in React featuring 9 cities, 54 locations, branching choices, class-specific abilities, inventory management, persistent save/load, and in-game banking, investing, gambling, and shops",
             "Developed a turn-based strategy card game in JavaScript featuring drafting, board placement mechanics, and reactive game-state management",
+          ],
+        },
+        {
+          position: "Undergraduate Research Assistant",
+          startDate: "Jul 2023",
+          endDate: "May 2024",
+          duration: "11 months",
+          tagline: "Conducted agricultural technology research under Dr. Rubi Quiñones.",
+          bullets: [
+            "Engineered a corn production simulation platform in TypeScript with GitHub Actions CI/CD, integrating 100+ Illinois county datasets, economic analysis algorithms, and GDU calculations based on University of Illinois research",
+            "Recognized by the Chancellor for outstanding contributions, selected from a pool of 90+ research assistants",
           ],
         },
       ],
@@ -247,9 +235,9 @@ export const portfolioData = {
 
   certifications: [
     {
-      name: "Generative AI Leader Professional Certificate",
-      issuer: "Google",
-      url: "https://www.coursera.org/account/accomplishments/specialization/7LAT1759WCF3",
+      name: "Computer Science for Artificial Intelligence Professional Certificate",
+      issuer: "HarvardX",
+      url: "https://credentials.edx.org/credentials/14fc814da5a64a08a67038100a76d881/",
     },
     {
       name: "Machine Learning Specialization",
@@ -262,9 +250,9 @@ export const portfolioData = {
       url: "https://www.coursera.org/account/accomplishments/specialization/TG9V9MWDKSRV?utm_source=link&utm_medium=certificate&utm_content=cert_image&utm_campaign=sharing_cta&utm_product=s12n",
     },
     {
-      name: "Computer Science for Artificial Intelligence Professional Certificate",
-      issuer: "HarvardX",
-      url: "https://credentials.edx.org/credentials/14fc814da5a64a08a67038100a76d881/",
+      name: "Generative AI Leader Professional Certificate",
+      issuer: "Google Cloud",
+      url: "https://www.coursera.org/account/accomplishments/specialization/7LAT1759WCF3",
     },
     {
       name: "Agile with Jira",
