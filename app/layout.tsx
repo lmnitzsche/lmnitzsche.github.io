@@ -7,6 +7,9 @@ export const metadata: Metadata = {
   description: 'Full-stack developer specializing in modern web technologies and scalable applications',
   keywords: ['developer', 'portfolio', 'full stack', 'software engineer', 'Logan Nitzsche'],
   authors: [{ name: 'Logan Nitzsche' }],
+  icons: {
+    icon: '/penn-icon.png',
+  },
   openGraph: {
     title: 'Logan Nitzsche - Full Stack Developer',
     description: 'Full-stack developer portfolio',

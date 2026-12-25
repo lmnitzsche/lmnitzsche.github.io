@@ -77,17 +77,6 @@ export default function Hero() {
           Software Engineer at MetLife Investment Management
         </p>
 
-                <p style={{
-          fontSize: 'clamp(1.0625rem, 2.5vw, 1.25rem)',
-          color: 'var(--text-secondary)',
-          marginBottom: 'var(--space-xl)',
-          lineHeight: 1.7,
-          maxWidth: '750px',
-          margin: '0 auto var(--space-3xl)'
-        }}>
-          Worked across ML, product, and full stack, turning ideas into working systems.
-        </p>
-
         <div style={{
           display: 'flex',
           gap: 'var(--space-lg)',

@@ -84,42 +84,80 @@ export default function Navbar() {
           alignItems: 'center'
         }}>
           <Link 
-            href="/work" 
+            href="/experience" 
             style={{ 
-              color: isActive('/work') ? 'var(--accent)' : 'var(--text-secondary)',
-              fontWeight: isActive('/work') ? 600 : 500,
+              color: isActive('/experience') ? 'var(--accent)' : 'var(--text-secondary)',
+              fontWeight: isActive('/experience') ? 600 : 500,
               fontSize: '0.9375rem',
               transition: 'color 0.2s',
               textDecoration: 'none',
               cursor: 'pointer'
             }}
             onMouseEnter={(e) => {
-              if (!isActive('/work')) e.currentTarget.style.color = 'var(--text)';
+              if (!isActive('/experience')) e.currentTarget.style.color = 'var(--text)';
             }}
             onMouseLeave={(e) => {
-              if (!isActive('/work')) e.currentTarget.style.color = 'var(--text-secondary)';
+              if (!isActive('/experience')) e.currentTarget.style.color = 'var(--text-secondary)';
+            }}
+          >
+            Experience
+          </Link>
+          <Link 
+            href="/education" 
+            style={{ 
+              color: isActive('/education') ? 'var(--accent)' : 'var(--text-secondary)',
+              fontWeight: isActive('/education') ? 600 : 500,
+              fontSize: '0.9375rem',
+              transition: 'color 0.2s',
+              textDecoration: 'none',
+              cursor: 'pointer'
+            }}
+            onMouseEnter={(e) => {
+              if (!isActive('/education')) e.currentTarget.style.color = 'var(--text)';
+            }}
+            onMouseLeave={(e) => {
+              if (!isActive('/education')) e.currentTarget.style.color = 'var(--text-secondary)';
+            }}
+          >
+            Education
+          </Link>
+          <Link 
+            href="/projects" 
+            style={{ 
+              color: isActive('/projects') ? 'var(--accent)' : 'var(--text-secondary)',
+              fontWeight: isActive('/projects') ? 600 : 500,
+              fontSize: '0.9375rem',
+              transition: 'color 0.2s',
+              textDecoration: 'none',
+              cursor: 'pointer'
+            }}
+            onMouseEnter={(e) => {
+              if (!isActive('/projects')) e.currentTarget.style.color = 'var(--text)';
+            }}
+            onMouseLeave={(e) => {
+              if (!isActive('/projects')) e.currentTarget.style.color = 'var(--text-secondary)';
             }}
           >
             Projects
           </Link>
           <Link 
-            href="/contact" 
+            href="/about" 
             style={{ 
-              color: isActive('/contact') ? 'var(--accent)' : 'var(--text-secondary)',
-              fontWeight: isActive('/contact') ? 600 : 500,
+              color: isActive('/about') ? 'var(--accent)' : 'var(--text-secondary)',
+              fontWeight: isActive('/about') ? 600 : 500,
               fontSize: '0.9375rem',
               transition: 'color 0.2s',
               textDecoration: 'none',
               cursor: 'pointer'
             }}
             onMouseEnter={(e) => {
-              if (!isActive('/contact')) e.currentTarget.style.color = 'var(--text)';
+              if (!isActive('/about')) e.currentTarget.style.color = 'var(--text)';
             }}
             onMouseLeave={(e) => {
-              if (!isActive('/contact')) e.currentTarget.style.color = 'var(--text-secondary)';
+              if (!isActive('/about')) e.currentTarget.style.color = 'var(--text-secondary)';
             }}
           >
-            Contact
+            About
           </Link>
           <button
             onClick={toggleTheme}
