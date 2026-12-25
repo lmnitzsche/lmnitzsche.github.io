@@ -116,13 +116,13 @@ export default function ContactPage() {
               fontSize: '1rem'
             }}>
               <p style={{ marginBottom: 'var(--space-md)' }}>
-                I'm a software engineer, lifelong learner, and unapologetic nerd with a curiosity for just about everything.
+                I'm a software engineer and lifelong learner with a passion for turning useful knowledge into something epic.
               </p>
               <p style={{ marginBottom: 'var(--space-md)' }}>
                 I currently work at MetLife Investment Management and study data science at the University of Pennsylvania, having previously earned my bachelor's and master's degrees in computer science.
               </p>
               <p>
-                I've always enjoyed figuring out how things work and seeing what I can create with what I've learned. That curiosity has taken me beyond engineering into entrepreneurship, music, and digital media.
+                My entrepreneurial and creative interests have led me to build businesses, grow online communities, produce music, and develop investment strategies. I value creative and financial independence and the freedom they provide to live life on my own terms.
               </p>
             </div>
           </section>

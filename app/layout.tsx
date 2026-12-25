@@ -3,7 +3,7 @@ import './globals.css'
 import Navbar from '@/components/Navbar'
 
 export const metadata: Metadata = {
-  title: 'Logan Nitzsche | Full Stack Developer',
+  title: 'Logan Nitzsche | Software Engineer',
   description: 'Full-stack developer specializing in modern web technologies and scalable applications',
   keywords: ['developer', 'portfolio', 'full stack', 'software engineer', 'Logan Nitzsche'],
   authors: [{ name: 'Logan Nitzsche' }],
@@ -11,7 +11,7 @@ export const metadata: Metadata = {
     icon: '/penn-icon.png',
   },
   openGraph: {
-    title: 'Logan Nitzsche - Full Stack Developer',
+    title: 'Logan Nitzsche - Software Engineer',
     description: 'Full-stack developer portfolio',
     type: 'website',
   },
