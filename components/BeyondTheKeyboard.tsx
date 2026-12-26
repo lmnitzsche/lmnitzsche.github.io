@@ -7,20 +7,38 @@ import styles from './BeyondTheKeyboard.module.css';
 export default function BeyondTheKeyboard() {
   const [isExpanded, setIsExpanded] = useState(false);
   const regionId = useId();
-  const carouselRef = useRef<HTMLDivElement>(null);
+  const carouselRefs = useRef<Record<string, HTMLDivElement | null>>({});
   const { entries } = portfolioData.beyondTheKeyboard;
+  const sections = [
+    {
+      key: 'how-i-spend-my-time',
+      title: 'How I Spend My Time',
+      description: 'The many ways I entertain myself.',
+    },
+    {
+      key: 'what-i-geek-out-about',
+      title: 'What I Geek Out About',
+      description: "Fandoms I'm unapologetically nerdy about.",
+    },
+    {
+      key: 'putting-you-on',
+      title: 'Putting You On',
+      description: "Things I've discovered that I think are worth sharing.",
+    },
+  ] as const;
 
-  const scrollCarousel = (direction: 'left' | 'right') => {
-    if (!carouselRef.current) {
+  const scrollCarousel = (sectionKey: string, direction: 'left' | 'right') => {
+    const carousel = carouselRefs.current[sectionKey];
+    if (!carousel) {
       return;
     }
 
-    const firstTile = carouselRef.current.firstElementChild as HTMLElement | null;
-    const gap = Number.parseFloat(getComputedStyle(carouselRef.current).gap || '0');
+    const firstTile = carousel.firstElementChild as HTMLElement | null;
+    const gap = Number.parseFloat(getComputedStyle(carousel).gap || '0');
     const tileWidth = firstTile?.getBoundingClientRect().width ?? 232;
     const offset = tileWidth + gap;
 
-    carouselRef.current.scrollBy({
+    carousel.scrollBy({
       left: direction === 'left' ? -offset : offset,
       behavior: 'smooth',
     });
@@ -60,35 +78,51 @@ export default function BeyondTheKeyboard() {
       >
         <div className={styles.panelInner}>
           <div className={styles.panelContent}>
-            <div className={styles.controls}>
-              <button
-                type="button"
-                aria-label="Scroll Beyond the Keyboard left"
-                onClick={() => scrollCarousel('left')}
-                className={styles.arrowButton}
-              >
-                ←
-              </button>
-              <button
-                type="button"
-                aria-label="Scroll Beyond the Keyboard right"
-                onClick={() => scrollCarousel('right')}
-                className={styles.arrowButton}
-              >
-                →
-              </button>
-            </div>
-            <div className={styles.carousel} aria-label="Interests carousel" role="list" ref={carouselRef}>
-              {entries.map((entry) => (
-                <article key={entry.title} className={styles.tile} role="listitem">
-                  <div className={styles.visual} aria-hidden="true">
-                    <img src={entry.imageUrl} alt="" loading="lazy" />
-                  </div>
-                  <p className={styles.interestName}>{entry.title}</p>
-                  <p className={styles.caption}>{entry.caption}</p>
-                </article>
-              ))}
-            </div>
+            {sections.map((section) => (
+              <div key={section.key} className={styles.groupBlock}>
+                <h3 className={styles.groupTitle}>{section.title}</h3>
+                <p className={styles.groupDescription}>{section.description}</p>
+                <div className={styles.controls}>
+                  <button
+                    type="button"
+                    aria-label={`Scroll ${section.title} left`}
+                    onClick={() => scrollCarousel(section.key, 'left')}
+                    className={styles.arrowButton}
+                  >
+                    ←
+                  </button>
+                  <button
+                    type="button"
+                    aria-label={`Scroll ${section.title} right`}
+                    onClick={() => scrollCarousel(section.key, 'right')}
+                    className={styles.arrowButton}
+                  >
+                    →
+                  </button>
+                </div>
+                <div
+                  className={styles.carousel}
+                  aria-label={`${section.title} carousel`}
+                  role="list"
+                  ref={(el) => {
+                    carouselRefs.current[section.key] = el;
+                  }}
+                >
+                  {entries
+                    .filter((entry) => entry.section === section.key)
+                    .map((entry) => (
+                      <article key={entry.title} className={styles.tile} role="listitem">
+                        <div className={styles.visual} aria-hidden="true">
+                          <img src={entry.imageUrl} alt="" loading="lazy" />
+                        </div>
+                        <p className={styles.interestName}>{entry.title}</p>
+                        <p className={styles.caption}>{entry.caption}</p>
+                      </article>
+                    ))}
+                </div>
+              </div>
+            ))}
+
           </div>
         </div>
       </div>

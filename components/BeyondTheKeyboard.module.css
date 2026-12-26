@@ -61,6 +61,7 @@
   margin: 2px 0 0 0;
   font-size: 0.88rem;
   color: var(--text-secondary);
+  font-style: italic;
 }
 
 .chevron {
@@ -97,6 +98,27 @@
 .panelOpen .panelContent {
   opacity: 1;
   transform: translateY(0);
+}
+
+.groupBlock {
+  margin-bottom: var(--space-xl);
+}
+
+.groupBlock:last-child {
+  margin-bottom: 0;
+}
+
+.groupTitle {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.groupDescription {
+  margin: 4px 0 var(--space-sm) 0;
+  font-size: 0.88rem;
+  color: var(--text-secondary);
 }
 
 .controls {
