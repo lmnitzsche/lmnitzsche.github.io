@@ -31,7 +31,7 @@ export default function EducationPage() {
                 margin: 0
               }}
             >
-              Education & Certifications
+              Education
             </h1>
           </div>
 
