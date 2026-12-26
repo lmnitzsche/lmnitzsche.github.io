@@ -394,8 +394,18 @@ export const portfolioData = {
         imageUrl: "/assets/img/beyond-keyboard/batman.png",
       },
       {
-        title: "Naruto",
-        caption: "Came for the fights, stayed for the life lessons.",
+        title: "Star Wars",
+        caption: "Revenge of the Sith is my favorite.",
+        imageUrl: "/assets/img/beyond-keyboard/star-wars.png",
+      },
+      {
+        title: "Survivor",
+        caption: "Hoping to outwit, outplay, and outlast someday.",
+        imageUrl: "/assets/img/beyond-keyboard/survivor.png",
+      },
+      {
+        title: "Anime",
+        caption: "Naruto Shippuden is my favorite.",
         imageUrl: "/assets/img/beyond-keyboard/naruto.png",
       },
       {
@@ -404,9 +414,19 @@ export const portfolioData = {
         imageUrl: "/assets/img/beyond-keyboard/sitcoms.png",
       },
       {
-        title: "Golf & Disc Golf",
-        caption: "My heart says golf. My wallet says disc golf.",
-        imageUrl: "/assets/img/beyond-keyboard/golf-disc-golf.png",
+        title: "South Park",
+        caption: "A reminder not to take the world too seriously.",
+        imageUrl: "/assets/img/beyond-keyboard/south-park.png",
+      },
+      {
+        title: "Card Games",
+        caption: "Love Texas Hold'em, counting cards, and classic card games with friends.",
+        imageUrl: "/assets/img/beyond-keyboard/card-games.png",
+      },
+      {
+        title: "Video Games",
+        caption: "Fable is my all-time favorite RPG franchise.",
+        imageUrl: "/assets/img/beyond-keyboard/fable.png",
       },
       {
         title: "Board Games",
@@ -414,14 +434,14 @@ export const portfolioData = {
         imageUrl: "/assets/img/beyond-keyboard/game-night.png",
       },
       {
-        title: "Fable",
-        caption: "The greatest RPG franchise of all time.",
-        imageUrl: "/assets/img/beyond-keyboard/fable.png",
-      },
-      {
         title: "Tennis & Pickleball",
         caption: "Played tennis in high school, play more pickleball now.",
         imageUrl: "/assets/img/beyond-keyboard/tennis-pickleball.png",
+      },
+      {
+        title: "Disc Golf",
+        caption: "Questionable backhand. Unreasonably confident thumber.",
+        imageUrl: "/assets/img/beyond-keyboard/golf-disc-golf.png",
       },
       {
         title: "Snowboarding",
