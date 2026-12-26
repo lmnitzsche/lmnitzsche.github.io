@@ -271,6 +271,15 @@ export default function ExperiencePage() {
                     cursor: 'pointer',
                     fontSize: '1rem',
                     lineHeight: 1,
+                    transition: 'border-color 0.2s ease, transform 0.2s ease',
+                  }}
+                  onMouseEnter={(e) => {
+                    e.currentTarget.style.borderColor = 'var(--accent)';
+                    e.currentTarget.style.transform = 'translateY(-1px)';
+                  }}
+                  onMouseLeave={(e) => {
+                    e.currentTarget.style.borderColor = 'var(--border)';
+                    e.currentTarget.style.transform = 'translateY(0)';
                   }}
                 >
                   ←
@@ -289,6 +298,15 @@ export default function ExperiencePage() {
                     cursor: 'pointer',
                     fontSize: '1rem',
                     lineHeight: 1,
+                    transition: 'border-color 0.2s ease, transform 0.2s ease',
+                  }}
+                  onMouseEnter={(e) => {
+                    e.currentTarget.style.borderColor = 'var(--accent)';
+                    e.currentTarget.style.transform = 'translateY(-1px)';
+                  }}
+                  onMouseLeave={(e) => {
+                    e.currentTarget.style.borderColor = 'var(--border)';
+                    e.currentTarget.style.transform = 'translateY(0)';
                   }}
                 >
                   →
