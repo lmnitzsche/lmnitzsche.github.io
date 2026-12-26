@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="160" height="96" viewBox="0 0 160 96" role="img" aria-label="Survivor">
+  <rect width="160" height="96" rx="14" fill="#6b3f1f"/>
+  <ellipse cx="80" cy="48" rx="56" ry="28" fill="#f3d9a8" stroke="#1f2937" stroke-width="3"/>
+  <text x="80" y="54" text-anchor="middle" fill="#1f2937" font-family="Arial Black, Arial, Helvetica, sans-serif" font-size="21" font-weight="900">SURVIVOR</text>
+</svg>

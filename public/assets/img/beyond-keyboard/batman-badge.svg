@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="320" height="180" viewBox="0 0 320 180" role="img" aria-label="Batman">
+  <rect width="320" height="180" rx="14" fill="#111827"/>
+  <ellipse cx="160" cy="90" rx="104" ry="56" fill="#facc15"/>
+  <path d="M75 101c16-2 23-26 35-26 9 0 11 8 18 8s9-18 17-18 10 18 18 18 9-8 18-8c12 0 19 24 35 26-9 5-15 17-32 17-8 0-19-3-39-3s-31 3-39 3c-17 0-23-12-31-17z" fill="#111827"/>
+  <text x="160" y="158" text-anchor="middle" fill="#f9fafb" font-family="Arial, Helvetica, sans-serif" font-size="26" font-weight="800" letter-spacing="3">BATMAN</text>
+</svg>

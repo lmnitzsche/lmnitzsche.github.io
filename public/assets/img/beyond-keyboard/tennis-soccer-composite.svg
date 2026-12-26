@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="320" height="180" viewBox="0 0 320 180" role="img" aria-label="Tennis and Soccer">
+  <rect width="320" height="180" rx="14" fill="#0f766e"/>
+  <rect x="16" y="16" width="138" height="148" rx="10" fill="#065f46"/>
+  <rect x="166" y="16" width="138" height="148" rx="10" fill="#0f766e"/>
+  <circle cx="85" cy="84" r="28" fill="#eab308"/>
+  <path d="M66 66c14 9 14 43 0 52M104 66c-14 9-14 43 0 52" fill="none" stroke="#fef9c3" stroke-width="4" stroke-linecap="round"/>
+  <circle cx="235" cy="84" r="29" fill="#f8fafc"/>
+  <polygon points="235,68 245,75 241,87 229,87 225,75" fill="#111827"/>
+  <text x="85" y="149" text-anchor="middle" fill="#d1fae5" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="700">TENNIS</text>
+  <text x="235" y="149" text-anchor="middle" fill="#d1fae5" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="700">SOCCER</text>
+</svg>

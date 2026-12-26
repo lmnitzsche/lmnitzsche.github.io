@@ -1,6 +1,7 @@
 'use client';
 
 import GitHubContributions from '@/components/GitHubContributions';
+import BeyondTheKeyboard from '@/components/BeyondTheKeyboard';
 import { portfolioData } from '@/lib/portfolio-data';
 
 export default function ContactPage() {
@@ -106,7 +107,7 @@ export default function ContactPage() {
 
           {/* About Section */}
           <section style={{
-            marginBottom: 'var(--space-4xl)',
+            marginBottom: 'var(--space-2xl)',
             paddingBottom: 'var(--space-3xl)',
             borderBottom: '1px solid var(--border)'
           }}>
@@ -126,6 +127,8 @@ export default function ContactPage() {
               </p>
             </div>
           </section>
+
+          <BeyondTheKeyboard />
 
           {/* Skills Section */}
           <section style={{

@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="320" height="180" viewBox="0 0 320 180" role="img" aria-label="Sitcoms">
+  <rect width="320" height="180" rx="14" fill="#1f2937"/>
+  <rect x="16" y="16" width="138" height="148" rx="10" fill="#0f172a"/>
+  <rect x="166" y="16" width="138" height="148" rx="10" fill="#3f3f46"/>
+  <text x="85" y="70" text-anchor="middle" fill="#93c5fd" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700">BIG BANG</text>
+  <text x="85" y="95" text-anchor="middle" fill="#93c5fd" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="700">THEORY</text>
+  <circle cx="238" cy="68" r="18" fill="#facc15"/>
+  <path d="M225 93c4-8 9-12 13-12s9 4 13 12" fill="none" stroke="#fef3c7" stroke-width="4" stroke-linecap="round"/>
+  <text x="235" y="132" text-anchor="middle" fill="#fef3c7" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="700">HIMYM</text>
+</svg>

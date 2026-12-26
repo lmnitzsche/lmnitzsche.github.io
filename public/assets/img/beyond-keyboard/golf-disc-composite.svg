@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="320" height="180" viewBox="0 0 320 180" role="img" aria-label="Golf and Disc Golf">
+  <rect width="320" height="180" rx="14" fill="#14532d"/>
+  <rect x="16" y="16" width="138" height="148" rx="10" fill="#166534"/>
+  <rect x="166" y="16" width="138" height="148" rx="10" fill="#15803d"/>
+  <path d="M56 126V62l30 11-30 11" fill="#e2e8f0"/>
+  <circle cx="87" cy="126" r="7" fill="#f8fafc"/>
+  <circle cx="234" cy="82" r="28" fill="#f59e0b"/>
+  <circle cx="234" cy="82" r="18" fill="#fb923c"/>
+  <text x="85" y="149" text-anchor="middle" fill="#ecfccb" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="700">GOLF</text>
+  <text x="235" y="149" text-anchor="middle" fill="#ecfccb" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="700">DISC GOLF</text>
+</svg>

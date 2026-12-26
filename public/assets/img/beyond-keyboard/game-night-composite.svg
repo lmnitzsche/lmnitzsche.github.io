@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="320" height="180" viewBox="0 0 320 180" role="img" aria-label="Game Night">
+  <rect width="320" height="180" rx="14" fill="#312e81"/>
+  <rect x="18" y="18" width="90" height="60" rx="8" fill="#7c3aed"/>
+  <rect x="115" y="18" width="90" height="60" rx="8" fill="#b91c1c"/>
+  <rect x="212" y="18" width="90" height="60" rx="8" fill="#f97316"/>
+  <text x="63" y="55" text-anchor="middle" fill="#f3e8ff" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="700">MARIO PARTY</text>
+  <text x="160" y="55" text-anchor="middle" fill="#fee2e2" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="700">RISK</text>
+  <text x="257" y="55" text-anchor="middle" fill="#fff7ed" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="700">MONOPOLY</text>
+  <rect x="42" y="99" width="236" height="50" rx="10" fill="#0f172a"/>
+  <circle cx="92" cy="124" r="13" fill="#facc15"/>
+  <circle cx="160" cy="124" r="13" fill="#22d3ee"/>
+  <circle cx="228" cy="124" r="13" fill="#f472b6"/>
+  <text x="160" y="170" text-anchor="middle" fill="#e0e7ff" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="700">GAME NIGHT</text>
+</svg>

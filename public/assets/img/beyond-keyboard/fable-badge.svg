@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="320" height="180" viewBox="0 0 320 180" role="img" aria-label="Fable">
+  <rect width="320" height="180" rx="14" fill="#1e1b4b"/>
+  <path d="M160 35l12 20-12 12-12-12z" fill="#f97316"/>
+  <rect x="154" y="66" width="12" height="68" rx="5" fill="#e2e8f0"/>
+  <rect x="138" y="82" width="44" height="10" rx="5" fill="#f59e0b"/>
+  <text x="160" y="157" text-anchor="middle" fill="#f8fafc" font-family="Georgia, 'Times New Roman', serif" font-size="34" font-weight="700" letter-spacing="3">FABLE</text>
+</svg>

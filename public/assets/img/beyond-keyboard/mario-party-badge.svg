@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="160" height="96" viewBox="0 0 160 96" role="img" aria-label="Mario Party">
+  <rect width="160" height="96" rx="14" fill="#6d28d9"/>
+  <text x="80" y="46" text-anchor="middle" fill="#fde047" font-family="Arial Black, Arial, Helvetica, sans-serif" font-size="24" font-weight="900">MARIO</text>
+  <text x="80" y="72" text-anchor="middle" fill="#22d3ee" font-family="Arial Black, Arial, Helvetica, sans-serif" font-size="24" font-weight="900">PARTY</text>
+</svg>

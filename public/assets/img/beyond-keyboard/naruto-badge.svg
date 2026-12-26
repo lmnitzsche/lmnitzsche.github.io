@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="160" height="96" viewBox="0 0 160 96" role="img" aria-label="Naruto">
+  <rect width="160" height="96" rx="14" fill="#ff7a00"/>
+  <circle cx="80" cy="48" r="25" fill="none" stroke="#1b4fd6" stroke-width="8"/>
+  <circle cx="80" cy="48" r="12" fill="none" stroke="#1b4fd6" stroke-width="6"/>
+  <path d="M92 48c0 6-5 12-12 12" fill="none" stroke="#1b4fd6" stroke-width="4" stroke-linecap="round"/>
+  <text x="80" y="84" text-anchor="middle" fill="#ffffff" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="700">NARUTO</text>
+</svg>

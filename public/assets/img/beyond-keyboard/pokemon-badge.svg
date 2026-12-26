@@ -1,0 +1,4 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="160" height="96" viewBox="0 0 160 96" role="img" aria-label="Pokemon">
+  <rect width="160" height="96" rx="14" fill="#2551a3"/>
+  <text x="80" y="58" text-anchor="middle" fill="#ffd93d" font-family="Trebuchet MS, Arial, Helvetica, sans-serif" font-size="30" font-style="italic" font-weight="800" stroke="#1c2f59" stroke-width="1.5">Pokémon</text>
+</svg>

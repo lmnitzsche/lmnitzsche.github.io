@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="160" height="96" viewBox="0 0 160 96" role="img" aria-label="Marvel">
+  <rect width="160" height="96" rx="14" fill="#ed1d24"/>
+  <rect x="18" y="24" width="124" height="48" rx="6" fill="#ffffff"/>
+  <text x="80" y="58" text-anchor="middle" fill="#ed1d24" font-family="Arial Black, Arial, Helvetica, sans-serif" font-size="30" font-weight="900">MARVEL</text>
+</svg>

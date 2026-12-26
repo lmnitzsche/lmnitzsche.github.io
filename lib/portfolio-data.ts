@@ -376,6 +376,61 @@ export const portfolioData = {
     },
   ],
 
+  beyondTheKeyboard: {
+    entries: [
+      {
+        title: "Life on the Water",
+        caption: "Easily the best part about living in Florida.",
+        imageUrl: "/assets/img/beyond-keyboard/life-on-water.png",
+      },
+      {
+        title: "Oklahoma City Thunder",
+        caption: "Thunder Up!",
+        imageUrl: "/assets/img/beyond-keyboard/thunder.png",
+      },
+      {
+        title: "Batman",
+        caption: "Still working on becoming Bruce Wayne.",
+        imageUrl: "/assets/img/beyond-keyboard/batman.png",
+      },
+      {
+        title: "Naruto",
+        caption: "Came for the fights, stayed for the life lessons.",
+        imageUrl: "/assets/img/beyond-keyboard/naruto.png",
+      },
+      {
+        title: "Sitcoms",
+        caption: "The Big Bang Theory and How I Met Your Mother are my comfort shows.",
+        imageUrl: "/assets/img/beyond-keyboard/sitcoms.png",
+      },
+      {
+        title: "Golf & Disc Golf",
+        caption: "My heart says golf. My wallet says disc golf.",
+        imageUrl: "/assets/img/beyond-keyboard/golf-disc-golf.png",
+      },
+      {
+        title: "Board Games",
+        caption: "I take Mario Party, Risk, and Monopoly a little too seriously.",
+        imageUrl: "/assets/img/beyond-keyboard/game-night.png",
+      },
+      {
+        title: "Fable",
+        caption: "The greatest RPG franchise of all time.",
+        imageUrl: "/assets/img/beyond-keyboard/fable.png",
+      },
+      {
+        title: "Tennis & Pickleball",
+        caption: "Played tennis in high school, play more pickleball now.",
+        imageUrl: "/assets/img/beyond-keyboard/tennis-pickleball.png",
+      },
+      {
+        title: "Snowboarding",
+        caption: "Don't get to do it nearly enough.",
+        imageUrl: "/assets/img/beyond-keyboard/snowboarding.png",
+      },
+    ],
+  },
+
   skills: {
     languages: ["Python", "TypeScript", "JavaScript", "C#", "PHP", "SQL", "Bash", "C++"],
     frontend: ["React", "Next.js", "Blazor", "Tailwind CSS", "HTML/CSS"],
