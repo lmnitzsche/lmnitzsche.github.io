@@ -6,6 +6,10 @@ import { portfolioData } from '@/lib/portfolio-data';
 
 export default function ContactPage() {
   const { skills } = portfolioData;
+  const skillCategoryLabels: Record<string, string> = {
+    ml: 'Machine Learning',
+    cloud: 'Cloud & DevOps',
+  };
 
   return (
     <main style={{
@@ -148,7 +152,7 @@ export default function ContactPage() {
               }}
             >
               <i className="bi bi-gear" style={{ color: 'var(--accent)' }}></i>
-              Skills & Technologies
+              Technical Skills
             </h2>
 
             <div
@@ -170,7 +174,7 @@ export default function ContactPage() {
                       marginBottom: 'var(--space-md)'
                     }}
                   >
-                    {category.replace(/_/g, ' ')}
+                    {skillCategoryLabels[category] ?? category.replace(/_/g, ' ')}
                   </h3>
                   <div
                     style={{
