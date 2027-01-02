@@ -1,8 +1,10 @@
 export const portfolioData = {
   experience: [
     {
+      category: "professional",
       company: "MetLife Investment Management",
       location: "Tampa, Florida, United States",
+      logo: "/assets/img/logos/metlife-investment-management.png",
       roles: [
         {
           position: "AI Product Lead",
@@ -39,8 +41,76 @@ export const portfolioData = {
       ],
     },
     {
+      category: "professional",
+      company: "News Corp",
+      logo: "/assets/img/logos/news-corp.png",
+      roles: [
+        {
+          position: "Product Management Extern",
+          startDate: "Mar 2026",
+          endDate: "May 2026",
+          duration: "3 months",
+          tagline: "Explored the science behind what keeps people reading.",
+          bullets: [
+            "Analyzed reader engagement across 60+ behavioral variables for The Wall Street Journal, identifying conversion opportunities and presenting recommendations to News Corp stakeholders",
+            "Led user research for the New York Post app, synthesizing insights from 150+ survey responses into product recommendations to improve content personalization and reader trust",
+          ],
+        },
+      ],
+    },
+    {
+      category: "professional",
+      company: "BeReal",
+      logo: "/assets/img/logos/bereal.png",
+      roles: [
+        {
+          position: "Product Management Extern",
+          startDate: "Jan 2026",
+          endDate: "Mar 2026",
+          duration: "3 months",
+          tagline: "Explored what makes social media actually social.",
+          bullets: [
+            "Prototyped a RealGroups expansion to reduce group participation constraints, translating user research into a product strategy and feature roadmap presented to BeReal stakeholders",
+            "Analyzed end-to-end user journeys to identify opportunities to improve MAU growth through product-led initiatives",
+          ],
+        },
+      ],
+    },
+    {
+      category: "professional",
+      company: "Southern Illinois University Edwardsville",
+      location: "Edwardsville, Illinois, United States",
+      logo: "/assets/img/logos/siue.png",
+      roles: [
+        {
+          position: "Graduate Teaching Assistant",
+          startDate: "Aug 2024",
+          endDate: "Dec 2025",
+          duration: "1 year 5 months",
+          tagline: "Turns out explaining CS is harder than doing it.",
+          bullets: [
+            "Mentored 145+ students across Deep Learning, Analysis of Algorithms, Database & Web System Development, and Digital Image Processing",
+            "Delivered guest lectures on dynamic programming, divide-and-conquer, and greedy algorithms for 55+ students",
+          ],
+        },
+        {
+          position: "Undergraduate Research Assistant",
+          startDate: "Jul 2023",
+          endDate: "May 2024",
+          duration: "11 months",
+          tagline: "Conducted agricultural technology research under Dr. Rubi Quiñones.",
+          bullets: [
+            "Engineered a corn production simulation platform in TypeScript with GitHub Actions CI/CD, integrating 100+ Illinois county datasets, economic analysis algorithms, and GDU calculations based on University of Illinois research",
+            "Recognized by the Chancellor for outstanding contributions, selected from a pool of 90+ research assistants",
+          ],
+        },
+      ],
+    },
+    {
+      category: "independent",
       company: "University of Pennsylvania",
       location: "Philadelphia, Pennsylvania, United States",
+      logo: "/assets/img/logos/penn.png",
       roles: [
         {
           position: "Independent AI Engineer",
@@ -57,40 +127,10 @@ export const portfolioData = {
       ],
     },
     {
-      company: "News Corp",
-      roles: [
-        {
-          position: "Product Management Extern",
-          startDate: "Mar 2026",
-          endDate: "May 2026",
-          duration: "3 months",
-          tagline: "Explored the science behind what keeps people reading.",
-          bullets: [
-            "Analyzed reader engagement across 60+ behavioral variables for The Wall Street Journal, identifying conversion opportunities and presenting recommendations to News Corp stakeholders",
-            "Led user research for the New York Post app, synthesizing insights from 150+ survey responses into product recommendations to improve content personalization and reader trust",
-          ],
-        },
-      ],
-    },
-    {
-      company: "BeReal",
-      roles: [
-        {
-          position: "Product Management Extern",
-          startDate: "Jan 2026",
-          endDate: "Mar 2026",
-          duration: "3 months",
-          tagline: "Explored what makes social media actually social.",
-          bullets: [
-            "Prototyped a RealGroups expansion to reduce group participation constraints, translating user research into a product strategy and feature roadmap presented to BeReal stakeholders",
-            "Analyzed end-to-end user journeys to identify opportunities to improve MAU growth through product-led initiatives",
-          ],
-        },
-      ],
-    },
-    {
+      category: "independent",
       company: "Southern Illinois University Edwardsville",
       location: "Edwardsville, Illinois, United States",
+      logo: "/assets/img/logos/siue.png",
       roles: [
         {
           position: "Quantitative Researcher",
@@ -101,17 +141,6 @@ export const portfolioData = {
           bullets: [
             "Developed a FastAPI/Uvicorn quantitative research platform, implementing a regime-adaptive trading strategy that achieved up to 36% outperformance against buy-and-hold benchmarks across five-month backtests in high-beta equities",
             "Conducted 400+ regime-aware backtests, applying Decision Trees during high-volatility drawdowns, XGBoost during low-volatility mean-reversion, and Ridge Regression during stable bullish trends",
-          ],
-        },
-        {
-          position: "Graduate Teaching Assistant",
-          startDate: "Aug 2024",
-          endDate: "Dec 2025",
-          duration: "1 year 5 months",
-          tagline: "Turns out explaining CS is harder than doing it.",
-          bullets: [
-            "Mentored 145+ students across Deep Learning, Analysis of Algorithms, Database & Web System Development, and Digital Image Processing",
-            "Delivered guest lectures on dynamic programming, divide-and-conquer, and greedy algorithms for 55+ students",
           ],
         },
         {
@@ -143,22 +172,13 @@ export const portfolioData = {
             "Developed a turn-based strategy card game in JavaScript featuring drafting, board placement mechanics, and reactive game-state management",
           ],
         },
-        {
-          position: "Undergraduate Research Assistant",
-          startDate: "Jul 2023",
-          endDate: "May 2024",
-          duration: "11 months",
-          tagline: "Conducted agricultural technology research under Dr. Rubi Quiñones.",
-          bullets: [
-            "Engineered a corn production simulation platform in TypeScript with GitHub Actions CI/CD, integrating 100+ Illinois county datasets, economic analysis algorithms, and GDU calculations based on University of Illinois research",
-            "Recognized by the Chancellor for outstanding contributions, selected from a pool of 90+ research assistants",
-          ],
-        },
       ],
     },
     {
+      category: "independent",
       company: "SIUE Machine Intelligence Community",
       location: "Edwardsville, Illinois, United States",
+      logo: "/assets/img/logos/siue-machine-intelligence-community.png",
       roles: [
         {
           position: "Founder & President",
@@ -174,7 +194,9 @@ export const portfolioData = {
       ],
     },
     {
+      category: "independent",
       company: "DorklyAI",
+      logo: "/assets/img/logos/dorklyai.png",
       roles: [
         {
           position: "Founder",
@@ -279,14 +301,14 @@ export const portfolioData = {
       startDate: "2026",
       endDate: "2029",
       expected: true,
-      logo: "/assets/img/penn-icon.png",
+      logo: "/assets/img/logos/penn.png",
     },
     {
       school: "Southern Illinois University Edwardsville",
       degree: "M.S. in Computer Science",
       startDate: "2024",
       endDate: "2025",
-      logo: "/assets/img/siue.png",
+      logo: "/assets/img/logos/siue.png",
     },
     {
       school: "Southern Illinois University Edwardsville",
@@ -294,7 +316,7 @@ export const portfolioData = {
       minor: "Minor in Mathematics",
       startDate: "2022",
       endDate: "2025",
-      logo: "/assets/img/siue.png",
+      logo: "/assets/img/logos/siue.png",
     },
   ],
 
@@ -440,7 +462,7 @@ export const portfolioData = {
       },
       {
         title: "Batman",
-        caption: "Still working on becoming Bruce Wayne.",
+        caption: "Keeping Gotham safe from bad software.",
         imageUrl: "/assets/img/beyond-keyboard/batman.png",
         section: "what-i-geek-out-about",
       },
@@ -476,7 +498,7 @@ export const portfolioData = {
       },
       {
         title: "The Big Bang Theory",
-        caption: "Helped me embrace being a nerd growing up.",
+        caption: "A lesson in owning who you are, quirks and all.",
         imageUrl: "/assets/img/beyond-keyboard/big-bang-theory.png",
         section: "what-i-geek-out-about",
       },

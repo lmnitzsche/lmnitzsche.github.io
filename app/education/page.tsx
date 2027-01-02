@@ -42,7 +42,9 @@ export default function EducationPage() {
             borderBottom: '1px solid var(--border)'
           }}>
             <h2
+              id="degrees"
               style={{
+                scrollMarginTop: 'calc(var(--nav-height) + var(--space-md))',
                 fontSize: '1.5rem',
                 fontWeight: 600,
                 color: 'var(--text)',
@@ -78,18 +80,18 @@ export default function EducationPage() {
                       display: 'flex',
                       alignItems: 'center',
                       justifyContent: 'center',
-                      backgroundColor: 'var(--bg-secondary)',
+                      backgroundColor: 'var(--surface)',
                       borderRadius: 'var(--radius-md)',
-                      border: '1px solid var(--border)'
+                      border: '1px solid var(--border)',
+                      overflow: 'hidden'
                     }}>
                       <img
                         src={edu.logo}
                         alt={edu.school}
                         style={{
-                          maxWidth: '100%',
-                          maxHeight: '100%',
-                          objectFit: 'contain',
-                          padding: '6px'
+                          width: '100%',
+                          height: '100%',
+                          objectFit: 'cover'
                         }}
                       />
                     </div>
@@ -148,7 +150,9 @@ export default function EducationPage() {
           {/* Certifications Section */}
           <section>
             <h2
+              id="certifications"
               style={{
+                scrollMarginTop: 'calc(var(--nav-height) + var(--space-md))',
                 fontSize: '1.5rem',
                 fontWeight: 600,
                 color: 'var(--text)',

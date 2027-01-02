@@ -39,8 +39,17 @@ function pluralize(value: number, unit: 'year' | 'month') {
 }
 
 type ExperienceRole = (typeof portfolioData.experience)[number]['roles'][number];
+type ExperienceItem = (typeof portfolioData.experience)[number];
 
 function formatRoleDuration(role: ExperienceRole, today: Date): string {
+  if (!('startDate' in role) || !('endDate' in role) || !('duration' in role)) {
+    return '';
+  }
+
+  if (!role.startDate || !role.endDate || !role.duration) {
+    return role.duration;
+  }
+
   const start = parseMonthYear(role.startDate);
   const end = role.endDate.toLowerCase() === 'present' ? today : parseMonthYear(role.endDate);
 
@@ -70,10 +79,58 @@ function formatRoleDuration(role: ExperienceRole, today: Date): string {
   return `${pluralize(years, 'year')} ${pluralize(months, 'month')}`;
 }
 
+function getLogoFallback(company: string): string {
+  const words = company
+    .split(/[\s&-]+/)
+    .filter(Boolean)
+    .filter((word) => !['of', 'and', 'the'].includes(word.toLowerCase()));
+
+  const initials = words.slice(0, 2).map((word) => word[0]?.toUpperCase() ?? '').join('');
+  return initials || company.slice(0, 2).toUpperCase();
+}
+
 export default function ExperiencePage() {
   const { experience, recommendations } = portfolioData;
   const today = new Date();
   const recommendationsRef = useRef<HTMLDivElement>(null);
+  const sections: Array<{
+    key: 'professional' | 'independent';
+    title: string;
+    order: string[];
+  }> = [
+    {
+      key: 'professional',
+      title: 'Professional Experience',
+      order: [
+        'MetLife Investment Management',
+        'News Corp',
+        'BeReal',
+        'Southern Illinois University Edwardsville',
+      ],
+    },
+    {
+      key: 'independent',
+      title: 'Independent Ventures',
+      order: [
+        'University of Pennsylvania',
+        'Southern Illinois University Edwardsville',
+        'SIUE Machine Intelligence Community',
+        'DorklyAI',
+      ],
+    },
+  ];
+
+  const getOrderedExperience = (section: (typeof sections)[number]): ExperienceItem[] => {
+    return experience
+      .filter((exp) => exp.category === section.key)
+      .sort((a, b) => {
+        const aIdx = section.order.indexOf(a.company);
+        const bIdx = section.order.indexOf(b.company);
+        const aOrder = aIdx === -1 ? Number.MAX_SAFE_INTEGER : aIdx;
+        const bOrder = bIdx === -1 ? Number.MAX_SAFE_INTEGER : bIdx;
+        return aOrder - bOrder;
+      });
+  };
 
   const scrollRecommendations = (direction: 'left' | 'right') => {
     if (!recommendationsRef.current) {
@@ -124,115 +181,213 @@ export default function ExperiencePage() {
 
           {/* Experience Items */}
           <section style={{ marginBottom: 'var(--space-3xl)' }}>
-            {experience.map((exp, companyIdx) => (
-              <div
-                key={companyIdx}
-                style={{
-                  paddingBottom: 'var(--space-2xl)',
-                  marginBottom: companyIdx !== experience.length - 1 ? 'var(--space-2xl)' : 0,
-                  borderBottom: companyIdx !== experience.length - 1 ? '1px solid var(--border)' : 'none'
-                }}
-              >
-                {/* Company Name */}
-                <div style={{ marginBottom: 'var(--space-lg)' }}>
-                  <h2 style={{
-                    fontSize: '1.25rem',
-                    fontWeight: 600,
-                    color: 'var(--text)',
-                    margin: 0
-                  }}>
-                    {exp.company}
+            {sections.map((section) => {
+              const items = getOrderedExperience(section);
+              return (
+                <div
+                  key={section.key}
+                  style={{
+                    marginBottom: section.key === 'professional' ? 'var(--space-3xl)' : 0,
+                  }}
+                >
+                  <h2
+                    id={section.key === 'professional' ? 'professional-experience' : 'independent-ventures'}
+                    style={{
+                      scrollMarginTop: 'calc(var(--nav-height) + var(--space-md))',
+                      fontSize: '1.5rem',
+                      fontWeight: 600,
+                      color: 'var(--text)',
+                      margin: '0 0 var(--space-2xl) 0',
+                    }}
+                  >
+                    {section.title}
                   </h2>
-                </div>
 
-                {/* Roles */}
-                <div>
-                  {exp.roles.map((role, roleIdx) => (
+                  {items.map((exp, companyIdx) => (
                     <div
-                      key={roleIdx}
+                      key={`${section.key}-${exp.company}`}
                       style={{
-                        marginBottom: roleIdx !== exp.roles.length - 1 ? 'var(--space-xl)' : 0
+                        display: 'flex',
+                        gap: 'var(--space-lg)',
+                        alignItems: 'flex-start',
+                        paddingBottom: 'var(--space-2xl)',
+                        marginBottom: companyIdx !== items.length - 1 ? 'var(--space-2xl)' : 0,
+                        borderBottom: companyIdx !== items.length - 1 ? '1px solid var(--border)' : 'none',
                       }}
                     >
-                      <div style={{
-                        display: 'flex',
-                        justifyContent: 'space-between',
-                        alignItems: 'flex-start',
-                        gap: 'var(--space-md)',
-                        flexWrap: 'wrap',
-                        marginBottom: 'var(--space-sm)'
-                      }}>
-                        <div>
-                          <p style={{
-                            fontSize: '1.025rem',
-                            color: 'var(--text)',
-                            margin: 0,
-                            fontWeight: 500
-                          }}>
-                            {role.position}
-                          </p>
-                          <p style={{
-                            fontSize: '0.9rem',
-                            color: 'var(--text-secondary)',
-                            margin: '4px 0 0 0'
-                          }}>
-                            {formatRoleDuration(role, today)}
-                          </p>
-                        </div>
-                        <span style={{
-                          fontSize: '0.95rem',
-                          color: 'var(--text-secondary)',
-                          whiteSpace: 'nowrap',
-                          fontWeight: 500
-                        }}>
-                          {role.startDate} – {role.endDate}
-                        </span>
-                      </div>
-
-                      {/* Tagline */}
-                      {role.tagline && (
-                        <p style={{
-                          fontSize: '0.95rem',
-                          color: 'var(--accent)',
-                          fontStyle: 'italic',
-                          margin: '6px 0 var(--space-md) 0'
-                        }}>
-                          {role.tagline}
-                        </p>
-                      )}
-
-                      {/* Bullets */}
-                      <ul style={{
-                        listStyle: 'none',
-                        padding: 0,
-                        margin: 0
-                      }}>
-                        {role.bullets.map((bullet, bulletIdx) => (
-                          <li
-                            key={bulletIdx}
+                      <div
+                        style={{
+                          flexShrink: 0,
+                          width: '60px',
+                          height: '60px',
+                          display: 'flex',
+                          alignItems: 'center',
+                          justifyContent: 'center',
+                          backgroundColor: 'var(--surface)',
+                          borderRadius: 'var(--radius-md)',
+                          border: '1px solid var(--border)',
+                          overflow: 'hidden',
+                        }}
+                      >
+                        {exp.logo ? (
+                          <img
+                            src={exp.logo}
+                            alt={`${exp.company} logo`}
+                            style={{
+                              width: '100%',
+                              height: '100%',
+                              objectFit: 'cover',
+                            }}
+                          />
+                        ) : (
+                          <span
                             style={{
                               fontSize: '0.95rem',
-                              color: 'var(--text)',
-                              lineHeight: 1.6,
-                              marginBottom: 'var(--space-sm)',
-                              paddingLeft: 'var(--space-md)',
-                              position: 'relative'
+                              fontWeight: 700,
+                              color: 'var(--text-secondary)',
+                              letterSpacing: '0.02em',
                             }}
                           >
-                            <span style={{
-                              position: 'absolute',
-                              left: 0,
-                              color: 'var(--accent)'
-                            }}>•</span>
-                            {bullet}
-                          </li>
-                        ))}
-                      </ul>
+                            {getLogoFallback(exp.company)}
+                          </span>
+                        )}
+                      </div>
+
+                      <div style={{ flex: 1, minWidth: 0 }}>
+                        <div style={{ marginBottom: 'var(--space-lg)' }}>
+                          <h3
+                            style={{
+                              fontSize: '1.2rem',
+                              fontWeight: 600,
+                              color: 'var(--text)',
+                              margin: 0,
+                            }}
+                          >
+                            {exp.company}
+                          </h3>
+                        </div>
+
+                        <div>
+                          {exp.roles.map((role, roleIdx) => {
+                            const roleDuration = formatRoleDuration(role, today);
+                            const hasDateRange =
+                              'startDate' in role &&
+                              'endDate' in role &&
+                              Boolean(role.startDate && role.endDate);
+
+                            return (
+                              <div
+                                key={`${exp.company}-${role.position}`}
+                                style={{
+                                  marginBottom: roleIdx !== exp.roles.length - 1 ? 'var(--space-xl)' : 0,
+                                }}
+                              >
+                                <div
+                                  style={{
+                                    display: 'flex',
+                                    justifyContent: 'space-between',
+                                    alignItems: 'flex-start',
+                                    gap: 'var(--space-md)',
+                                    flexWrap: 'wrap',
+                                    marginBottom: 'var(--space-sm)',
+                                  }}
+                                >
+                                  <div>
+                                    <p
+                                      style={{
+                                        fontSize: '1.025rem',
+                                        color: 'var(--text)',
+                                        margin: 0,
+                                        fontWeight: 500,
+                                      }}
+                                    >
+                                      {role.position}
+                                    </p>
+                                    {roleDuration && (
+                                      <p
+                                        style={{
+                                          fontSize: '0.9rem',
+                                          color: 'var(--text-secondary)',
+                                          margin: '4px 0 0 0',
+                                        }}
+                                      >
+                                        {roleDuration}
+                                      </p>
+                                    )}
+                                  </div>
+                                  {hasDateRange && (
+                                    <span
+                                      style={{
+                                        fontSize: '0.95rem',
+                                        color: 'var(--text-secondary)',
+                                        whiteSpace: 'nowrap',
+                                        fontWeight: 500,
+                                      }}
+                                    >
+                                      {'startDate' in role && 'endDate' in role
+                                        ? `${role.startDate} – ${role.endDate}`
+                                        : ''}
+                                    </span>
+                                  )}
+                                </div>
+
+                                {role.tagline && (
+                                  <p
+                                    style={{
+                                      fontSize: '0.95rem',
+                                      color: 'var(--accent)',
+                                      fontStyle: 'italic',
+                                      margin: '6px 0 var(--space-md) 0',
+                                    }}
+                                  >
+                                    {role.tagline}
+                                  </p>
+                                )}
+
+                                {role.bullets.length > 0 && (
+                                  <ul
+                                    style={{
+                                      listStyle: 'none',
+                                      padding: 0,
+                                      margin: 0,
+                                    }}
+                                  >
+                                    {role.bullets.map((bullet, bulletIdx) => (
+                                      <li
+                                        key={`${role.position}-${bulletIdx}`}
+                                        style={{
+                                          fontSize: '0.95rem',
+                                          color: 'var(--text)',
+                                          lineHeight: 1.6,
+                                          marginBottom: 'var(--space-sm)',
+                                          paddingLeft: 'var(--space-md)',
+                                          position: 'relative',
+                                        }}
+                                      >
+                                        <span
+                                          style={{
+                                            position: 'absolute',
+                                            left: 0,
+                                            color: 'var(--accent)',
+                                          }}
+                                        >
+                                          •
+                                        </span>
+                                        {bullet}
+                                      </li>
+                                    ))}
+                                  </ul>
+                                )}
+                              </div>
+                            );
+                          })}
+                        </div>
+                      </div>
                     </div>
                   ))}
                 </div>
-              </div>
-            ))}
+              );
+            })}
           </section>
 
           <section>
@@ -247,7 +402,9 @@ export default function ExperiencePage() {
               }}
             >
               <h2
+                id="recommendations"
                 style={{
+                  scrollMarginTop: 'calc(var(--nav-height) + var(--space-md))',
                   fontSize: '1.35rem',
                   fontWeight: 600,
                   color: 'var(--text)',
@@ -256,7 +413,39 @@ export default function ExperiencePage() {
               >
                 Recommendations received
               </h2>
-              <div style={{ display: 'flex', gap: 'var(--space-xs)' }}>
+              <div style={{ display: 'flex', alignItems: 'center', gap: 'var(--space-sm)', flexWrap: 'wrap' }}>
+                <a
+                  href="https://www.linkedin.com/in/logan-nitzsche/details/recommendations/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  style={{
+                    display: 'inline-flex',
+                    alignItems: 'center',
+                    gap: 'var(--space-sm)',
+                    padding: 'var(--space-sm) var(--space-md)',
+                    background: 'transparent',
+                    border: '1px solid var(--border)',
+                    borderRadius: 'var(--radius-md)',
+                    color: 'var(--text)',
+                    textDecoration: 'none',
+                    fontSize: '0.9375rem',
+                    fontWeight: 500,
+                    transition: 'all 0.2s',
+                  }}
+                  onMouseEnter={(e) => {
+                    e.currentTarget.style.borderColor = 'var(--accent)';
+                    e.currentTarget.style.color = 'var(--accent)';
+                    e.currentTarget.style.transform = 'translateY(-2px)';
+                  }}
+                  onMouseLeave={(e) => {
+                    e.currentTarget.style.borderColor = 'var(--border)';
+                    e.currentTarget.style.color = 'var(--text)';
+                    e.currentTarget.style.transform = 'translateY(0)';
+                  }}
+                >
+                  <i className="bi bi-linkedin" aria-hidden="true"></i>
+                  View on LinkedIn
+                </a>
                 <button
                   type="button"
                   aria-label="Scroll recommendations left"

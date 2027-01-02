@@ -115,6 +115,19 @@ export default function ContactPage() {
             paddingBottom: 'var(--space-3xl)',
             borderBottom: '1px solid var(--border)'
           }}>
+            <h2 id="introduction" style={{
+              scrollMarginTop: 'calc(var(--nav-height) + var(--space-md))',
+              fontSize: '1.75rem',
+              fontWeight: 700,
+              color: 'var(--text)',
+              marginBottom: 'var(--space-2xl)',
+              display: 'flex',
+              alignItems: 'center',
+              gap: 'var(--space-md)'
+            }}>
+              <i className="bi bi-person" style={{ color: 'var(--accent)' }} aria-hidden="true"></i>
+              Introduction
+            </h2>
             <div style={{
               lineHeight: 1.8,
               color: 'var(--text)',
@@ -132,8 +145,6 @@ export default function ContactPage() {
             </div>
           </section>
 
-          <BeyondTheKeyboard />
-
           {/* Skills Section */}
           <section style={{
             marginBottom: 'var(--space-4xl)',
@@ -141,7 +152,9 @@ export default function ContactPage() {
             borderBottom: '1px solid var(--border)'
           }}>
             <h2
+              id="technical-skills"
               style={{
+                scrollMarginTop: 'calc(var(--nav-height) + var(--space-md))',
                 fontSize: '1.75rem',
                 fontWeight: 700,
                 color: 'var(--text)',
@@ -204,6 +217,8 @@ export default function ContactPage() {
               ))}
             </div>
           </section>
+
+          <BeyondTheKeyboard />
 
           {/* GitHub Stats */}
           <div style={{

@@ -161,6 +161,99 @@
   scrollbar-width: thin;
 }
 
+.minorSection {
+  margin-top: var(--space-md);
+  border-top: 1px solid var(--border);
+  padding-top: var(--space-md);
+}
+
+.minorToggle {
+  width: 100%;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--bg);
+  color: var(--text-secondary);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 10px;
+  cursor: pointer;
+  text-align: left;
+  transition: border-color 0.2s ease, color 0.2s ease;
+}
+
+.minorToggle:hover {
+  border-color: var(--accent);
+  color: var(--text);
+}
+
+.minorToggle:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.minorToggleCopy {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.minorToggleLabel {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.minorToggleAction {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.76rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: var(--text-secondary);
+}
+
+.minorChevron {
+  transition: transform 0.2s ease;
+}
+
+.minorChevronOpen {
+  transform: rotate(180deg);
+}
+
+.minorPanel {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.2s ease;
+}
+
+.minorPanelOpen {
+  grid-template-rows: 1fr;
+}
+
+.minorPanelInner {
+  overflow: hidden;
+  margin-top: var(--space-sm);
+  margin-left: var(--space-sm);
+  padding-left: var(--space-sm);
+  border-left: 1px solid var(--border);
+}
+
+.controlsMinor {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--space-xs);
+  margin: 0 0 var(--space-sm) 0;
+}
+
+.arrowButtonSubtle {
+  width: 32px;
+  height: 32px;
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+}
+
 .tile {
   flex: 0 0 min(232px, 72vw);
   background: var(--bg-secondary);
@@ -211,7 +304,10 @@
   .chevron,
   .panel,
   .panelContent,
-  .arrowButton {
+  .arrowButton,
+  .minorToggle,
+  .minorChevron,
+  .minorPanel {
     transition: none;
   }
 }

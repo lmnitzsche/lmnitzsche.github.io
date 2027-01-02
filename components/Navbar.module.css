@@ -1,0 +1,126 @@
+.navItem {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.navLink {
+  color: var(--text-secondary);
+  font-size: 0.9375rem;
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.navLink:hover,
+.dropdownToggle:hover {
+  color: var(--text);
+}
+
+.active {
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.dropdownToggle,
+.mobileToggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  background: transparent;
+  color: var(--text-secondary);
+}
+
+.dropdownToggle {
+  padding: 8px 4px;
+  font-size: 0.7rem;
+}
+
+.dropdownToggle i,
+.mobileToggle i {
+  display: inline-block;
+  transition: transform 0.2s ease;
+}
+
+.chevronOpen {
+  transform: rotate(180deg);
+}
+
+.dropdown {
+  position: absolute;
+  top: 100%;
+  right: 0;
+  min-width: 220px;
+  padding: var(--space-xs);
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.16);
+}
+
+.dropdown a,
+.mobileSections a {
+  display: block;
+  color: var(--text-secondary);
+  font-size: 0.9rem;
+  text-decoration: none;
+}
+
+.dropdown a {
+  padding: 9px 12px;
+  border-radius: var(--radius-sm);
+  white-space: nowrap;
+}
+
+.dropdown a:hover,
+.dropdown a:focus-visible,
+.mobileSections a:hover,
+.mobileSections a:focus-visible {
+  background: var(--bg-secondary);
+  color: var(--text);
+}
+
+.mobileItem {
+  border-bottom: 1px solid var(--border);
+}
+
+.mobileRow {
+  display: flex;
+  align-items: center;
+}
+
+.mobileLink {
+  flex: 1;
+  padding: 12px 0;
+  color: var(--text);
+  font-size: 1rem;
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.mobileLink.active {
+  color: var(--accent);
+}
+
+.mobileToggle {
+  width: 44px;
+  height: 44px;
+  font-size: 0.8rem;
+}
+
+.mobileSections {
+  padding: 0 0 var(--space-sm) var(--space-md);
+}
+
+.mobileSections a {
+  padding: 9px 12px;
+  border-radius: var(--radius-sm);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dropdownToggle i,
+  .mobileToggle i {
+    transition: none;
+  }
+}
