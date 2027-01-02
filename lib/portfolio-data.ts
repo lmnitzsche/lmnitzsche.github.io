@@ -403,7 +403,7 @@ export const portfolioData = {
       {
         title: "Geeking Out",
         caption: "I even cosplay at conventions.",
-        imageUrl: "/assets/img/beyond-keyboard/geeking-out.png",
+        imageUrl: "/assets/img/beyond-keyboard/geeking-out-dc.png",
         section: "how-i-spend-my-time",
       },
       {
@@ -467,9 +467,21 @@ export const portfolioData = {
         section: "what-i-geek-out-about",
       },
       {
+        title: "Marvel",
+        caption: "Still recovering from Endgame.",
+        imageUrl: "/assets/img/beyond-keyboard/marvel.png",
+        section: "what-i-geek-out-about",
+      },
+      {
         title: "Star Wars",
         caption: "Revenge of the Sith is my favorite.",
         imageUrl: "/assets/img/beyond-keyboard/star-wars.png",
+        section: "what-i-geek-out-about",
+      },
+      {
+        title: "Harry Potter",
+        caption: "Unapologetically a Slytherin.",
+        imageUrl: "/assets/img/beyond-keyboard/harry-potter.png",
         section: "what-i-geek-out-about",
       },
       {
@@ -479,9 +491,27 @@ export const portfolioData = {
         section: "what-i-geek-out-about",
       },
       {
+        title: "Big Brother",
+        caption: "Connected with four CBS reality competition winners.",
+        imageUrl: "/assets/img/beyond-keyboard/big-brother.png",
+        section: "what-i-geek-out-about",
+      },
+      {
         title: "Naruto",
         caption: "Favorite anime.",
         imageUrl: "/assets/img/beyond-keyboard/naruto.png",
+        section: "what-i-geek-out-about",
+      },
+      {
+        title: "The Hunger Games",
+        caption: "May the odds be ever in my favor.",
+        imageUrl: "/assets/img/beyond-keyboard/hunger-games.png",
+        section: "what-i-geek-out-about",
+      },
+      {
+        title: "The Karate Kid",
+        caption: "A little Miyagi wisdom goes a long way.",
+        imageUrl: "/assets/img/beyond-keyboard/karate-kid.png",
         section: "what-i-geek-out-about",
       },
       {
@@ -517,7 +547,7 @@ export const portfolioData = {
       {
         title: "Dazed and Confused",
         caption: "The ultimate coming-of-age hangout movie.",
-        imageUrl: "/assets/img/beyond-keyboard/dazed-and-confused.png",
+        imageUrl: "/assets/img/beyond-keyboard/dazed-and-confused-cast.png",
         section: "putting-you-on",
       },
       {

@@ -96,11 +96,13 @@ export default function ExperiencePage() {
   const sections: Array<{
     key: 'professional' | 'independent';
     title: string;
+    icon: string;
     order: string[];
   }> = [
     {
       key: 'professional',
       title: 'Professional Experience',
+      icon: 'bi-briefcase',
       order: [
         'MetLife Investment Management',
         'News Corp',
@@ -111,6 +113,7 @@ export default function ExperiencePage() {
     {
       key: 'independent',
       title: 'Independent Ventures',
+      icon: 'bi-lightbulb',
       order: [
         'University of Pennsylvania',
         'Southern Illinois University Edwardsville',
@@ -198,8 +201,12 @@ export default function ExperiencePage() {
                       fontWeight: 600,
                       color: 'var(--text)',
                       margin: '0 0 var(--space-2xl) 0',
+                      display: 'flex',
+                      alignItems: 'center',
+                      gap: 'var(--space-md)',
                     }}
                   >
+                    <i className={`bi ${section.icon}`} style={{ color: 'var(--accent)' }} aria-hidden="true"></i>
                     {section.title}
                   </h2>
 
@@ -405,13 +412,17 @@ export default function ExperiencePage() {
                 id="recommendations"
                 style={{
                   scrollMarginTop: 'calc(var(--nav-height) + var(--space-md))',
-                  fontSize: '1.35rem',
+                  fontSize: '1.5rem',
                   fontWeight: 600,
                   color: 'var(--text)',
                   margin: 0,
+                  display: 'flex',
+                  alignItems: 'center',
+                  gap: 'var(--space-md)',
                 }}
               >
-                Recommendations received
+                <i className="bi bi-chat-quote" style={{ color: 'var(--accent)' }} aria-hidden="true"></i>
+                Recommendations
               </h2>
               <div style={{ display: 'flex', alignItems: 'center', gap: 'var(--space-sm)', flexWrap: 'wrap' }}>
                 <a

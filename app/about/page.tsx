@@ -117,8 +117,8 @@ export default function ContactPage() {
           }}>
             <h2 id="introduction" style={{
               scrollMarginTop: 'calc(var(--nav-height) + var(--space-md))',
-              fontSize: '1.75rem',
-              fontWeight: 700,
+              fontSize: '1.5rem',
+              fontWeight: 600,
               color: 'var(--text)',
               marginBottom: 'var(--space-2xl)',
               display: 'flex',
@@ -155,8 +155,8 @@ export default function ContactPage() {
               id="technical-skills"
               style={{
                 scrollMarginTop: 'calc(var(--nav-height) + var(--space-md))',
-                fontSize: '1.75rem',
-                fontWeight: 700,
+                fontSize: '1.5rem',
+                fontWeight: 600,
                 color: 'var(--text)',
                 marginBottom: 'var(--space-2xl)',
                 display: 'flex',

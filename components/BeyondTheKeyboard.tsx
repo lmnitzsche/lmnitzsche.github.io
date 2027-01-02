@@ -4,18 +4,30 @@ import { useId, useRef, useState } from 'react';
 import { portfolioData } from '@/lib/portfolio-data';
 import styles from './BeyondTheKeyboard.module.css';
 
+type InterestEntry = (typeof portfolioData.beyondTheKeyboard.entries)[number];
+
+function InterestTile({ entry }: { entry: InterestEntry }) {
+  return (
+    <article className={styles.tile} role="listitem">
+      <div className={styles.visual} aria-hidden="true">
+        <img src={entry.imageUrl} alt="" loading="lazy" />
+      </div>
+      <p className={styles.interestName}>{entry.title}</p>
+      <p className={styles.caption}>{entry.caption}</p>
+    </article>
+  );
+}
+
 export default function BeyondTheKeyboard() {
-  const [isExpanded, setIsExpanded] = useState(false);
   const [isRecommendationsExpanded, setIsRecommendationsExpanded] = useState(false);
-  const regionId = useId();
-  const recommendationsRegionId = useId();
+  const fandomCarouselId = useId();
   const carouselRefs = useRef<Record<string, HTMLDivElement | null>>({});
   const { entries } = portfolioData.beyondTheKeyboard;
   const sections = [
     {
       key: 'how-i-spend-my-time',
-      title: 'What I Do',
-      description: 'How I spend my time away from work.',
+      title: 'How I Spend My Time',
+      description: "What I'm into when I'm not building things.",
     },
     {
       key: 'what-i-geek-out-about',
@@ -43,47 +55,11 @@ export default function BeyondTheKeyboard() {
 
   return (
     <section className={styles.section}>
-      <button
-        id="beyond-the-keyboard"
-        type="button"
-        className={styles.toggle}
-        style={{ scrollMarginTop: 'calc(var(--nav-height) + var(--space-md))' }}
-        aria-expanded={isExpanded}
-        aria-controls={regionId}
-        onClick={() =>
-          setIsExpanded((prev) => {
-            if (prev) {
-              setIsRecommendationsExpanded(false);
-            }
-            return !prev;
-          })
-        }
-      >
-        <span className={styles.toggleMain}>
-          <span className={styles.gamepad} aria-hidden="true">
-            <i className="bi bi-controller" />
-          </span>
-          <span>
-            <h2 className={styles.title}>Beyond the Keyboard</h2>
-            <p className={styles.subtitle}>What I&apos;m into when I&apos;m not building things.</p>
-          </span>
-        </span>
-        <span
-          className={`${styles.chevron} ${isExpanded ? styles.chevronOpen : ''}`}
-          aria-hidden="true"
-        >
-          <i className="bi bi-chevron-down" />
-        </span>
-      </button>
-
-      <div
-        id={regionId}
-        role="region"
-        aria-label="Beyond the Keyboard details"
-        className={`${styles.panel} ${isExpanded ? styles.panelOpen : ''}`}
-      >
-        <div className={styles.panelInner}>
-          <div className={styles.panelContent}>
+      <h2 id="beyond-the-keyboard" className={styles.title}>
+        <i className="bi bi-controller" aria-hidden="true" />
+        Beyond the Keyboard
+      </h2>
+      <div className={styles.panelContent}>
             {sections.map((section) => (
               <div key={section.key} className={styles.groupBlock}>
                 <h3 className={styles.groupTitle}>{section.title}</h3>
@@ -107,6 +83,7 @@ export default function BeyondTheKeyboard() {
                   </button>
                 </div>
                 <div
+                  id={section.key === 'what-i-geek-out-about' ? fandomCarouselId : undefined}
                   className={styles.carousel}
                   aria-label={`${section.title} carousel`}
                   role="list"
@@ -115,97 +92,37 @@ export default function BeyondTheKeyboard() {
                   }}
                 >
                   {entries
-                    .filter((entry) => {
-                      if (section.key === 'what-i-geek-out-about') {
-                        return entry.section === 'what-i-geek-out-about';
-                      }
-
-                      return entry.section === section.key;
-                    })
-                    .map((entry) => (
-                      <article key={entry.title} className={styles.tile} role="listitem">
-                        <div className={styles.visual} aria-hidden="true">
-                          <img src={entry.imageUrl} alt="" loading="lazy" />
-                        </div>
-                        <p className={styles.interestName}>{entry.title}</p>
-                        <p className={styles.caption}>{entry.caption}</p>
-                      </article>
-                    ))}
-                </div>
-                {section.key === 'what-i-geek-out-about' && (
-                  <div className={styles.minorSection}>
-                    <button
-                      type="button"
-                      className={styles.minorToggle}
-                      aria-expanded={isRecommendationsExpanded}
-                      aria-controls={recommendationsRegionId}
-                      onClick={() => setIsRecommendationsExpanded((prev) => !prev)}
-                    >
-                      <span className={styles.minorToggleCopy}>
-                        <span className={styles.minorToggleLabel}>Putting You On</span>
-                      </span>
-                      <span className={styles.minorToggleAction}>
-                        {isRecommendationsExpanded ? 'Hide' : 'Show'}
-                        <span
-                          className={`${styles.minorChevron} ${isRecommendationsExpanded ? styles.minorChevronOpen : ''}`}
-                          aria-hidden="true"
+                    .filter((entry) => entry.section === section.key)
+                    .map((entry) => <InterestTile key={entry.title} entry={entry} />)}
+                  {section.key === 'what-i-geek-out-about' && (
+                    <>
+                      <div className={`${styles.tile} ${styles.recommendationTile}`} role="listitem">
+                        <button
+                          type="button"
+                          className={styles.recommendationToggle}
+                          aria-expanded={isRecommendationsExpanded}
+                          aria-controls={fandomCarouselId}
+                          onClick={() => setIsRecommendationsExpanded((prev) => !prev)}
                         >
-                          <i className="bi bi-chevron-down" />
-                        </span>
-                      </span>
-                    </button>
-                    <div
-                      id={recommendationsRegionId}
-                      className={`${styles.minorPanel} ${isRecommendationsExpanded ? styles.minorPanelOpen : ''}`}
-                    >
-                      <div className={styles.minorPanelInner}>
-                        <div className={styles.controlsMinor}>
-                          <button
-                            type="button"
-                            aria-label="Scroll Putting You On left"
-                            onClick={() => scrollCarousel('putting-you-on', 'left')}
-                            className={`${styles.arrowButton} ${styles.arrowButtonSubtle}`}
-                          >
-                            ←
-                          </button>
-                          <button
-                            type="button"
-                            aria-label="Scroll Putting You On right"
-                            onClick={() => scrollCarousel('putting-you-on', 'right')}
-                            className={`${styles.arrowButton} ${styles.arrowButtonSubtle}`}
-                          >
-                            →
-                          </button>
-                        </div>
-                        <div
-                          className={styles.carousel}
-                          aria-label="Putting You On carousel"
-                          role="list"
-                          ref={(el) => {
-                            carouselRefs.current['putting-you-on'] = el;
-                          }}
-                        >
-                          {entries
-                            .filter((entry) => entry.section === 'putting-you-on')
-                            .map((entry) => (
-                              <article key={entry.title} className={styles.tile} role="listitem">
-                                <div className={styles.visual} aria-hidden="true">
-                                  <img src={entry.imageUrl} alt="" loading="lazy" />
-                                </div>
-                                <p className={styles.interestName}>{entry.title}</p>
-                                <p className={styles.caption}>{entry.caption}</p>
-                              </article>
-                            ))}
-                        </div>
+                          <span className={styles.recommendationIcon} aria-hidden="true">
+                            <i className="bi bi-collection-play" />
+                          </span>
+                          <span className={styles.recommendationTitle}>Putting You On</span>
+                          <span className={styles.recommendationAction}>
+                            {isRecommendationsExpanded ? 'Hide recommendations' : 'Show recommendations'}
+                            <span aria-hidden="true">{isRecommendationsExpanded ? '−' : '+'}</span>
+                          </span>
+                        </button>
                       </div>
-                    </div>
-                  </div>
-                )}
+                      {isRecommendationsExpanded && entries
+                        .filter((entry) => entry.section === 'putting-you-on')
+                        .map((entry) => <InterestTile key={entry.title} entry={entry} />)}
+                    </>
+                  )}
+                </div>
               </div>
             ))}
 
-          </div>
-        </div>
       </div>
     </section>
   );
